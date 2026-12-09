@@ -2,7 +2,7 @@
 
 *Réalisation décembre 2026 · construite avec l'IA · démo testable*
 
-**Tester la démo** : https://myriammunoz.github.io/neginvest-candidature/realisations/espace-distributeurs/ (ou ouvrir [index.html](index.html) dans un navigateur)
+**Tester la démo** : https://myriammunoz.github.io/neginvest-expertise/realisations/espace-distributeurs/ (ou ouvrir [index.html](index.html) dans un navigateur)
 
 ## Le besoin
 
