@@ -1,13 +1,4 @@
 Proposition pour la mission « Senior Product Manager freelance » de Neginvest (janvier – juin 2027)
-
----
-
-## En bref
-
-Vous voulez faire passer plus de 20 boutiques PrestaShop sur un socle Medusa unique, où migrer un site revient à un thème et un plan de redirections. Je travaille sur ces sujets au quotidien : catalogues techniques B2B, comptes pros avec leurs conditions, connexion des systèmes et bascules de sites préparées étape par étape.
-
-Ce dépôt présente des réalisations concrètes, dont des outils et démos récents construits avec l'IA, testables en ligne.
-
 ---
 
 ## Réalisations
