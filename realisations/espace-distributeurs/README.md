@@ -14,7 +14,7 @@ Conçu initialement pour un projet de refonte de site d'un fabricant, cet espace
 
 - **Assortiment et tarifs** : collection filtrable par gamme, assortiment recommandé selon le format du magasin, prix nets HT après remise (montants masqués car propres à chaque compte), statut de mise à jour par produit
 - **Exports** : fichiers CSV et XML réellement générés à partir de la sélection affichée, flux produits pour les sites marchands
-- **Données produits** : fiche technique, FDS, fiche environnement, visuels HD et tuto vidéo, produit par produit
+- **Données produits** : fiche technique, FDS, fiche environnement, visuels HD et tuto vidéo, à l'unité ou en pack grâce au sélecteur de téléchargements (choix des produits et des types de documents)
 - **PLV et nuanciers** : commande de supports merchandising avec quantités, suivi des livraisons magasin par magasin
 - **Formation** : modules vidéo pour les équipes de vente avec suivi de progression
 - **Devenir revendeur** : formulaire de référencement qualifié (type de point de vente, surface, SIRET)
