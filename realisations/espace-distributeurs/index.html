@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace distributeurs peintures · démo · Myriam Munoz</title>
+<style>
+/* ===== Base ===== */
+:root{--ink:#22201c;--muted:#6b665d;--line:#e6e1d8;--bg:#faf8f4;--card:#fff;--accent:#b5562b;--accent-soft:#f8ece5;--ok:#2f7a4f;--ok-soft:#e7f3ec;--info:#7a5a00;--info-soft:#fff5dc;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+button,input,select,textarea{font:inherit}
+h1,h2,h3{margin:0}
+
+/* ===== En-tête ===== */
+.top{background:var(--ink);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:700}
+.brand small{font-weight:400;opacity:.7;margin-left:8px}
+.account{font-size:.85rem;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+
+/* ===== Mise en page ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+.muted{color:var(--muted)}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:600;cursor:pointer}
+.btn-main{background:var(--accent);color:#fff}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-sm{padding:6px 10px;font-size:.85rem}
+.msg{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--ok-soft);color:var(--ok);font-size:.9rem}
+.msg.show{display:block}
+
+/* ===== Accueil espace ===== */
+.hero{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:center}
+.hero h1{font-size:2rem;line-height:1.15;margin-bottom:10px}
+.login label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+.login input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px}
+.login .btn{width:100%;margin-top:14px}
+
+/* ===== Portail ===== */
+.portal{margin-top:24px}
+.portal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tab{background:none;border:0;padding:10px 12px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--accent);border-color:var(--accent)}
+.panel{display:none}
+.panel.on{display:block}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filters label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:3px}
+.filters select{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.prod{display:flex;align-items:center;gap:10px}
+.swatch{width:28px;height:28px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.08)}
+.status{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--ok-soft);color:var(--ok);white-space:nowrap}
+.status.maj{background:var(--info-soft);color:var(--info)}
+.status.new{background:var(--accent-soft);color:var(--accent)}
+.reco{font-size:.75rem;color:var(--accent);font-weight:600}
+.foot-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.85rem}
+.doc{color:var(--accent);background:none;border:0;cursor:pointer;padding:0;font-weight:600}
+
+/* ===== PLV et nuanciers ===== */
+.plv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.plv-item{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.plv-item .chips{display:flex;gap:4px}
+.plv-item .chips i{width:18px;height:18px;border-radius:4px;display:block}
+.qty{display:flex;gap:6px;align-items:center;margin-top:auto}
+.qty input{width:60px;padding:6px;border:1px solid var(--line);border-radius:6px}
+.order{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.order ul{list-style:none;margin:0;padding:0;font-size:.88rem}
+.order li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
+.track li span:last-child{font-weight:600;color:var(--ok)}
+
+/* ===== Formation ===== */
+.modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.module{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.module.done{background:var(--ok-soft);border-color:#cfe6d8}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+
+/* ===== Devenir revendeur ===== */
+.reseller{margin-top:24px;display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.reseller ul{padding-left:18px;margin:12px 0 0}
+.reseller li{margin-bottom:6px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .full{grid-column:1/-1}
+.form label{font-size:.8rem;color:var(--muted);display:block;margin-bottom:3px}
+.form input,.form select,.form textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+
+/* ===== Pied de page ===== */
+footer{max-width:1180px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);font-size:.8rem}
+
+/* ===== Mobile ===== */
+@media (max-width:860px){
+  .wrap{padding:16px 14px}
+  .hero,.reseller,.order{grid-template-columns:1fr}
+  .hero h1{font-size:1.5rem}
+  .form{grid-template-columns:1fr}
+  .tabs{flex-wrap:nowrap;overflow-x:auto}
+  .tab{white-space:nowrap}
+  table thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border-bottom:1px solid var(--line);padding:8px 0}
+  td{border:0;padding:3px 0}
+  td[data-l]::before{content:attr(data-l) " · ";color:var(--muted);font-size:.8rem}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Peintures Démo<small>marque neutre · démo</small></div>
+  <div class="account" id="acc">Espace distributeurs</div>
+</header>
+
+<main class="wrap">
+
+  <!-- Accueil espace distributeurs -->
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Espace enseignes et revendeurs</div>
+      <h1>Tout votre partenariat, au même endroit.</h1>
+      <p class="muted">Chefs de rayon, centrales d'achat, magasins indépendants : un portail pro pour piloter l'assortiment, alimenter vos fiches produits et animer le linéaire.</p>
+      <button class="btn btn-ghost" onclick="document.getElementById('reseller').scrollIntoView({behavior:'smooth'})">Devenir revendeur →</button>
+    </div>
+    <form class="card login" id="login">
+      <h2 style="font-size:1.1rem">Connexion à mon espace</h2>
+      <label for="id">Identifiant magasin ou e-mail pro</label>
+      <input id="id" value="mag-demo-2500">
+      <label for="pw">Mot de passe</label>
+      <input id="pw" type="password" value="demodemo">
+      <button class="btn btn-main" type="submit">Se connecter</button>
+    </form>
+  </section>
+
+  <!-- Portail -->
+  <section class="card portal" id="portal">
+    <div class="portal-head">
+      <div>
+        <div class="eyebrow">Votre portail pro</div>
+        <h2 style="font-size:1.2rem">Magasin démo · compte pro</h2>
+      </div>
+      <div class="filters" style="margin:0">
+        <div><label for="surface">Format du magasin</label>
+          <select id="surface"><option value="1">Jusqu'à 800 m²</option><option value="2">800 à 1 800 m²</option><option value="3" selected>Plus de 1 800 m²</option></select></div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-p="p-assort">Assortiment et tarifs</button>
+      <button class="tab" data-p="p-data">Données produits</button>
+      <button class="tab" data-p="p-plv">PLV et nuanciers</button>
+      <button class="tab" data-p="p-form">Formation</button>
+    </div>
+
+    <!-- Assortiment et tarifs -->
+    <div class="panel on" id="p-assort">
+      <div class="filters">
+        <div><label for="f-gamme">Gamme</label><select id="f-gamme"></select></div>
+        <div><label for="f-reco">Affichage</label><select id="f-reco"><option value="all">Toute la collection 2027</option><option value="reco">Assortiment recommandé pour mon format</option></select></div>
+      </div>
+      <table><thead><tr><th>Produit</th><th>Format</th><th>EAN</th><th>Prix net HT</th><th>Statut</th></tr></thead><tbody id="t-assort"></tbody></table>
+      <div class="foot-actions">
+        <span class="muted">Prix nets HT · remise XX% sur tarif enseigne</span>
+        <span>
+          <button class="btn btn-ghost btn-sm" id="plano">Planogramme</button>
+          <button class="btn btn-ghost btn-sm" data-exp="csv">Exporter CSV</button>
+          <button class="btn btn-ghost btn-sm" data-exp="xml">Exporter XML</button>
+        </span>
+      </div>
+      <p class="msg" id="m-assort"></p>
+    </div>
+
+    <!-- Données produits -->
+    <div class="panel" id="p-data">
+      <p class="muted" style="margin-top:0">Chaque document se télécharge produit par produit, toujours dans sa dernière version.</p>
+      <div class="filters"><div><label for="f-gamme2">Gamme</label><select id="f-gamme2"></select></div></div>
+      <table><thead><tr><th>Produit</th><th>Fiche technique</th><th>FDS</th><th>Fiche environnement</th><th>Visuels HD</th><th>Tuto vidéo</th></tr></thead><tbody id="t-data"></tbody></table>
+      <div class="foot-actions">
+        <span class="muted">Catalogue 2027 et grille tarifaire de votre enseigne disponibles en accès connecté</span>
+        <span><button class="btn btn-ghost btn-sm" data-exp="flux">Flux produits pour votre site marchand</button></span>
+      </div>
+      <p class="msg" id="m-data"></p>
+    </div>
+
+    <!-- PLV et nuanciers -->
+    <div class="panel" id="p-plv">
+      <div class="plv" id="plv"></div>
+      <div class="order">
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px">Ma commande PLV</h3>
+          <ul id="cart"></ul>
+          <button class="btn btn-main" id="send-plv" style="margin-top:12px;display:none">Valider la commande PLV</button>
+          <p class="msg" id="m-plv"></p>
+        </div>
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:8px">Suivi des livraisons</h3>
+          <ul class="track" id="track"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formation -->
+    <div class="panel" id="p-form">
+      <p style="margin:0" id="f-prog-t"></p>
+      <div class="bar"><i id="f-prog"></i></div>
+      <div class="modules" id="modules"></div>
+    </div>
+  </section>
+
+  <!-- Devenir revendeur -->
+  <section class="card reseller" id="reseller">
+    <div>
+      <div class="eyebrow">Devenir revendeur</div>
+      <h2 style="font-size:1.3rem">Référencez la gamme dans votre magasin.</h2>
+      <p class="muted">Enseigne de bricolage, centrale d'achat ou magasin indépendant : présentez votre projet, l'équipe commerciale vous répond sous 48 h ouvrées.</p>
+      <ul>
+        <li>PLV et nuanciers fournis, implantation clé en main selon votre surface</li>
+        <li>Équipes formées grâce aux modules vidéo et aux fiches conseil</li>
+        <li>Un commercial régional dédié pour suivre votre rayon</li>
+      </ul>
+    </div>
+    <form class="form" id="f-reseller">
+      <div><label for="r1">Raison sociale</label><input id="r1" required></div>
+      <div><label for="r2">SIRET</label><input id="r2" required pattern="[0-9 ]{14,17}" placeholder="14 chiffres"></div>
+      <div><label for="r3">Type de point de vente</label><select id="r3"><option>Grande surface de bricolage</option><option>Magasin indépendant</option><option>Centrale d'achat</option><option>Site marchand</option></select></div>
+      <div><label for="r4">Surface de vente (m²)</label><input id="r4" type="number" min="0"></div>
+      <div><label for="r5">Nom et prénom</label><input id="r5" required></div>
+      <div><label for="r6">E-mail professionnel</label><input id="r6" type="email" required></div>
+      <div class="full"><label for="r7">Votre projet</label><textarea id="r7" rows="3"></textarea></div>
+      <div class="full"><button class="btn btn-main" type="submit">Envoyer ma demande →</button><p class="msg" id="m-res"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer>Démo construite avec l'IA · marque, produits et EAN fictifs · © Myriam Munoz 2026, reproduction ou réutilisation soumise à accord</footer>
+
+<script>
+/* ===== Données (format PIM) ===== */
+const PRODUITS = [
+  { id: 'CHX-TC', nom: 'Peinture à la chaux · Terracotta', gamme: 'Peintures à effets', format: '2,5 L', ean: '3700000000017', color: '#c06a45', statut: 'ok', min: 1 },
+  { id: 'CHX-LN', nom: 'Peinture à la chaux · Lin', gamme: 'Peintures à effets', format: '2,5 L', ean: '3700000000024', color: '#d9cdb8', statut: 'ok', min: 2 },
+  { id: 'BET-FR', nom: 'Effet béton int./ext. · Fer', gamme: 'Peintures à effets', format: '5 kg', ean: '3700000000031', color: '#7d7a74', statut: 'maj', min: 1 },
+  { id: 'NUA-GA', nom: 'Enduit mat nuancé · Galet', gamme: 'Peintures à effets', format: '15 kg', ean: '3700000000048', color: '#b9b2a6', statut: 'ok', min: 3 },
+  { id: 'CAR-BL', nom: 'Rénovation carrelage et mur · Blanc', gamme: 'Rénovation', format: '2 L', ean: '3700000000055', color: '#f2efe9', statut: 'ok', min: 1 },
+  { id: 'MEU-SA', nom: 'Peinture meuble · Sauge', gamme: 'Meuble et bois', format: '0,5 L', ean: '3700000000062', color: '#9aab8f', statut: 'new', min: 2 },
+  { id: 'AER-NM', nom: 'Aérosol tout support · Noir martelé', gamme: 'Aérosols', format: '400 ml', ean: '3700000000079', color: '#2b2b2b', statut: 'ok', min: 1 },
+  { id: 'AER-OR', nom: 'Aérosol métal · Or doux', gamme: 'Aérosols', format: '400 ml', ean: '3700000000086', color: '#c8a85a', statut: 'new', min: 3 }
+];
+const STATUTS = { ok: ['À jour', ''], maj: ['Mis à jour', 'maj'], new: ['Nouveauté 2027', 'new'] };
+const PLV = [
+  { id: 'NUA', nom: 'Nuancier chaux 10 teintes', info: 'Présentoir comptoir', chips: ['#c06a45', '#d9cdb8', '#a9806a', '#e7dfd2'] },
+  { id: 'ECH', nom: 'Échantillons testeurs 50 ml', info: 'Lot de 24, teintes au choix', chips: ['#9aab8f', '#7d7a74', '#c8a85a'] },
+  { id: 'TET', nom: 'Tête de gondole effets', info: 'Kit 1 m linéaire', chips: ['#b9b2a6', '#7d7a74'] },
+  { id: 'STO', nom: 'Stop-rayon tutos vidéo', info: 'QR codes vers les tutos', chips: ['#22201c', '#b5562b'] }
+];
+const MODULES = [
+  { id: 'm1', titre: 'Conseiller une peinture à effet', duree: '12 min' },
+  { id: 'm2', titre: 'Préparer un support avant rénovation', duree: '9 min' },
+  { id: 'm3', titre: 'Animer le rayon avec la PLV', duree: '7 min' },
+  { id: 'm4', titre: 'Nouveautés de la collection 2027', duree: '10 min' }
+];
+
+const state = { surface: 3, gamme: 'Toutes', reco: 'all', cart: {}, done: new Set(), track: [{ ref: 'PLV-2026-118', label: 'Nuancier chaux 10 teintes ×2', etat: 'Livrée' }] };
+const $ = id => document.getElementById(id);
+const gammes = ['Toutes', ...new Set(PRODUITS.map(p => p.gamme))];
+
+/* ===== Assortiment et tarifs ===== */
+function visibles(gamme) {
+  return PRODUITS.filter(p => (gamme === 'Toutes' || p.gamme === gamme));
+}
+function lignes() {
+  return visibles(state.gamme).filter(p => state.reco === 'all' || p.min <= state.surface);
+}
+function renderAssort() {
+  const rows = lignes();
+  $('t-assort').innerHTML = rows.map(p => `<tr>
+    <td><div class="prod"><span class="swatch" style="background:${p.color}"></span><div>${p.nom}${p.min <= state.surface ? '<div class="reco">Recommandé pour votre format</div>' : ''}</div></div></td>
+    <td data-l="Format">${p.format}</td><td data-l="EAN">${p.ean}</td><td data-l="Prix net HT">€XXX HT</td>
+    <td><span class="status ${STATUTS[p.statut][1]}">${STATUTS[p.statut][0]}</span></td></tr>`).join('');
+}
+
+/* ===== Données produits ===== */
+function renderData() {
+  const g = $('f-gamme2').value;
+  const doc = (p, t) => `<button class="doc" data-doc="${t} · ${p.nom}">${t === 'Visuels HD' ? 'Galerie HD' : t === 'Tuto vidéo' ? 'Voir →' : 'PDF ↓'}</button>`;
+  $('t-data').innerHTML = visibles(g).map(p => `<tr>
+    <td><div class="prod"><span class="swatch" style="background:${p.color}"></span>${p.nom}</div></td>
+    <td data-l="Fiche technique">${doc(p, 'Fiche technique')}</td><td data-l="FDS">${doc(p, 'FDS')}</td>
+    <td data-l="Fiche environnement">${doc(p, 'Fiche environnement')}</td><td data-l="Visuels HD">${doc(p, 'Visuels HD')}</td>
+    <td data-l="Tuto vidéo">${doc(p, 'Tuto vidéo')}</td></tr>`).join('');
+  $('t-data').querySelectorAll('[data-doc]').forEach(b => b.onclick = () => show('m-data', `${b.dataset.doc} : document à jour, prêt au téléchargement sur le site réel.`));
+}
+
+/* ===== Exports (fichiers réellement générés) ===== */
+function download(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name; a.click(); URL.revokeObjectURL(a.href);
+}
+function exporter(kind) {
+  const rows = kind === 'flux' ? visibles($('f-gamme2').value) : lignes();
+  if (kind === 'xml') {
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<produits>\n' + rows.map(p => `  <produit id="${p.id}"><nom>${p.nom}</nom><gamme>${p.gamme}</gamme><format>${p.format}</format><ean>${p.ean}</ean><prix_net_ht>XXX</prix_net_ht></produit>`).join('\n') + '\n</produits>\n';
+    download('assortiment-2027.xml', xml, 'application/xml');
+    show('m-assort', `Flux XML généré : ${rows.length} produits.`);
+  } else {
+    const csv = 'id;nom;gamme;format;ean;prix_net_ht\n' + rows.map(p => [p.id, p.nom, p.gamme, p.format, p.ean, 'XXX'].join(';')).join('\n');
+    download(kind === 'flux' ? 'flux-produits-2027.csv' : 'assortiment-2027.csv', '\ufeff' + csv, 'text/csv');
+    show(kind === 'flux' ? 'm-data' : 'm-assort', `Fichier CSV généré : ${rows.length} produits.`);
+  }
+}
+
+/* ===== PLV et nuanciers ===== */
+function renderPlv() {
+  $('plv').innerHTML = PLV.map(i => `<div class="plv-item">
+    <div class="chips">${i.chips.map(c => `<i style="background:${c}"></i>`).join('')}</div>
+    <b>${i.nom}</b><span class="muted" style="font-size:.85rem">${i.info}</span>
+    <div class="qty"><input type="number" min="1" value="1" id="q-${i.id}" aria-label="Quantité"><button class="btn btn-ghost btn-sm" data-add="${i.id}">Ajouter</button></div></div>`).join('');
+  $('plv').querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+    const id = b.dataset.add; state.cart[id] = (state.cart[id] || 0) + Math.max(1, +$('q-' + id).value || 1); renderCart();
+  });
+}
+function renderCart() {
+  const ids = Object.keys(state.cart);
+  $('cart').innerHTML = ids.length ? ids.map(id => `<li><span>${PLV.find(p => p.id === id).nom}</span><span>×${state.cart[id]}</span></li>`).join('') : '<li class="muted">Ajoutez des supports pour composer votre commande.</li>';
+  $('send-plv').style.display = ids.length ? 'inline-block' : 'none';
+}
+function renderTrack() {
+  $('track').innerHTML = state.track.map(t => `<li><span>${t.ref} · ${t.label}</span><span>${t.etat}</span></li>`).join('');
+}
+
+/* ===== Formation ===== */
+function renderModules() {
+  $('modules').innerHTML = MODULES.map(m => `<div class="module ${state.done.has(m.id) ? 'done' : ''}">
+    <b>${m.titre}</b><span class="muted" style="font-size:.85rem">Vidéo · ${m.duree} · fiche conseil incluse</span>
+    <button class="btn ${state.done.has(m.id) ? 'btn-ghost' : 'btn-main'} btn-sm" data-m="${m.id}" style="align-self:flex-start;margin-top:6px">${state.done.has(m.id) ? 'Module suivi ✓' : 'Lancer le module'}</button></div>`).join('');
+  $('modules').querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const id = b.dataset.m; state.done.has(id) ? state.done.delete(id) : state.done.add(id); renderModules(); });
+  const pct = Math.round(state.done.size / MODULES.length * 100);
+  $('f-prog').style.width = pct + '%';
+  $('f-prog-t').textContent = `Parcours de l'équipe de vente : ${state.done.size}/${MODULES.length} modules suivis (${pct} %)`;
+}
+
+/* ===== Interactions ===== */
+function show(id, t) { const m = $(id); m.textContent = t; m.classList.add('show'); }
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === t.dataset.p));
+});
+['f-gamme', 'f-gamme2'].forEach(id => $(id).innerHTML = gammes.map(g => `<option>${g}</option>`).join(''));
+$('f-gamme').onchange = e => { state.gamme = e.target.value; renderAssort(); };
+$('f-gamme2').onchange = renderData;
+$('f-reco').onchange = e => { state.reco = e.target.value; renderAssort(); };
+$('surface').onchange = e => { state.surface = +e.target.value; renderAssort(); };
+document.querySelectorAll('[data-exp]').forEach(b => b.onclick = () => exporter(b.dataset.exp));
+$('plano').onclick = () => show('m-assort', `Planogramme du format sélectionné : ${PRODUITS.filter(p => p.min <= state.surface).length} références implantées, prêt en PDF sur le site réel.`);
+$('send-plv').onclick = () => {
+  const n = 'PLV-2026-' + (119 + state.track.length);
+  state.track.unshift({ ref: n, label: Object.keys(state.cart).map(id => PLV.find(p => p.id === id).nom + ' ×' + state.cart[id]).join(', '), etat: 'En préparation' });
+  state.cart = {}; renderCart(); renderTrack(); show('m-plv', `Commande ${n} enregistrée, suivie dans la colonne de droite.`);
+};
+$('login').onsubmit = e => { e.preventDefault(); $('acc').textContent = 'Compte pro · Magasin démo'; $('portal').scrollIntoView({ behavior: 'smooth' }); };
+$('f-reseller').onsubmit = e => { e.preventDefault(); show('m-res', 'Demande prête à transmettre. Dans cette démo, le parcours s\'arrête ici : sur un site réel, elle part vers le CRM et le commercial régional.'); };
+
+renderAssort(); renderData(); renderPlv(); renderCart(); renderTrack(); renderModules();
+</script>
+</body>
+</html>
