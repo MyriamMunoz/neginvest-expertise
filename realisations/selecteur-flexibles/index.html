@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sélecteur de flexibles hydrauliques · démo · Myriam Munoz</title>
+<style>
+/* ===== Base ===== */
+:root{--ink:#1d2430;--muted:#5d6675;--line:#dfe3ea;--bg:#f5f7fa;--card:#fff;--accent:#0b5cad;--accent-soft:#e8f1fb;--ok:#1d7a4d;--warn:#8a5a00;--warn-soft:#fff6e0;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+button,input,select{font:inherit}
+
+/* ===== En-tête ===== */
+.top{background:var(--ink);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand small{font-weight:400;opacity:.7;margin-left:8px}
+.account{font-size:.9rem;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+
+/* ===== Mise en page ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+
+/* ===== Étapes ===== */
+.step{border-top:1px solid var(--line);padding:16px 0}
+.step:first-child{border-top:0;padding-top:0}
+.step h2{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:.8rem}
+.sub{font-size:.85rem;color:var(--muted);margin:10px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;text-align:left;min-width:92px}
+.opt b{display:block;font-size:.92rem}
+.opt span{display:block;font-size:.75rem;color:var(--muted)}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt.off{opacity:.5;cursor:help;background:#fafbfc}
+.opt.off span{color:var(--warn)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.field input{width:140px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+
+/* ===== Messages ===== */
+.notice{display:none;margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--warn-soft);color:var(--warn);font-size:.9rem}
+.notice.show{display:block}
+
+/* ===== Récapitulatif ===== */
+.summary{position:sticky;top:16px}
+.summary h2{font-size:1rem;margin:0 0 12px}
+.ref{font-family:ui-monospace,Menlo,monospace;font-size:.85rem;background:var(--bg);border:1px dashed var(--line);padding:8px 10px;border-radius:8px;word-break:break-all}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.88rem;margin:12px 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;text-align:right}
+.price{border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.price .net{font-size:1.4rem;font-weight:700}
+.price small{display:block;color:var(--muted);font-size:.8rem}
+.badge{display:inline-block;background:#e6f4ec;color:var(--ok);font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px}
+.btn{display:block;width:100%;border:0;border-radius:8px;padding:12px;font-weight:600;cursor:pointer;margin-top:12px}
+.btn-main{background:var(--accent);color:#fff}
+.btn-main:disabled{background:#9db8d6;cursor:default}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+/* ===== Devis ===== */
+.quote{margin-top:20px}
+.quote h2{font-size:1rem;margin:0 0 10px}
+.quote table{width:100%;border-collapse:collapse;font-size:.88rem}
+.quote th,.quote td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.quote td.code{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;word-break:break-all}
+.quote input{width:64px;padding:6px;border:1px solid var(--line);border-radius:6px}
+.quote .rm{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1rem}
+.quote .empty{color:var(--muted);font-size:.9rem}
+.sent{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#e6f4ec;color:var(--ok);font-size:.9rem}
+.sent.show{display:block}
+
+/* ===== Pied de page ===== */
+footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:.8rem}
+
+/* ===== Mobile ===== */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .summary{position:static;order:-1}
+  .wrap{padding:16px 14px 32px}
+  h1{font-size:1.3rem}
+  .opt{min-width:calc(50% - 4px);flex:1 1 calc(50% - 4px)}
+  .quote table thead{display:none}
+  .quote table,.quote tbody,.quote tr,.quote td{display:block;width:100%}
+  .quote tr{border-bottom:1px solid var(--line);padding:8px 0}
+  .quote td{border:0;padding:3px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Atelier Flexibles<small>démo · marque neutre</small></div>
+  <div class="account">Compte pro · Société Démo SARL</div>
+</header>
+
+<main class="wrap">
+  <h1>Configurer un flexible hydraulique</h1>
+  <p class="lead">Composez votre flexible en 4 étapes : chaque option affiche la condition qui la rend disponible.</p>
+
+  <div class="grid">
+    <section class="card">
+      <p class="notice" id="notice" role="status"></p>
+
+      <div class="step">
+        <h2><span class="num">1</span>Norme du tuyau</h2>
+        <div class="opts" id="o-norme"></div>
+      </div>
+
+      <div class="step">
+        <h2><span class="num">2</span>Diamètre intérieur</h2>
+        <div class="opts" id="o-dn"></div>
+      </div>
+
+      <div class="step">
+        <h2><span class="num">3</span>Embouts</h2>
+        <p class="sub">Embout A</p>
+        <div class="opts" id="o-embA"></div>
+        <p class="sub">Embout B</p>
+        <div class="opts" id="o-embB"></div>
+      </div>
+
+      <div class="step">
+        <h2><span class="num">4</span>Orientation, longueur et protection</h2>
+        <p class="sub">Orientation de l'embout B</p>
+        <div class="opts" id="o-orient"></div>
+        <div class="row" style="margin-top:12px">
+          <div class="field">
+            <label for="len">Longueur totale (mm)</label>
+            <input id="len" type="number" min="200" max="10000" step="50" value="1000">
+          </div>
+        </div>
+        <p class="sub">Protection</p>
+        <div class="opts" id="o-prot"></div>
+      </div>
+    </section>
+
+    <aside class="card summary">
+      <h2>Votre configuration</h2>
+      <div class="ref" id="ref">Choisissez une norme pour commencer</div>
+      <dl class="kv" id="kv"></dl>
+      <div class="price">
+        <span class="net">€XXX HT</span><span class="badge">remise XX%</span>
+        <small>Prix net HT après remise, propre à votre compte pro · l'unité</small>
+      </div>
+      <button class="btn btn-main" id="add" disabled>Ajouter au devis</button>
+      <button class="btn btn-ghost" id="reset">Nouvelle configuration</button>
+    </aside>
+  </div>
+
+  <section class="card quote">
+    <h2>Demande de devis</h2>
+    <div id="quote"></div>
+    <button class="btn btn-main" id="send" style="display:none">Envoyer la demande de devis</button>
+    <p class="sent" id="sent">Demande prête à transmettre. Dans cette démo, le parcours s'arrête ici : sur un site réel, la demande part vers l'OMS avec la référence de chaque ligne.</p>
+  </section>
+</main>
+
+<footer>Démo construite avec l'IA · normes et embouts issus de standards publics (EN 853, EN 856, EN 857, JIC, BSP, ORFS, DIN, SAE J518) · © Myriam Munoz 2026, reproduction ou réutilisation soumise à accord</footer>
+
+<script>
+/* ===== Données : attributs et règles de compatibilité (format PIM) ===== */
+const DN = [6, 8, 10, 12, 16, 19, 25, 31];
+
+const DATA = {
+  norme: [
+    { id: '1SN', label: 'EN 853 1SN', info: '1 tresse acier', dn: [6, 25] },
+    { id: '2SN', label: 'EN 853 2SN', info: '2 tresses acier', dn: [6, 31] },
+    { id: '2SC', label: 'EN 857 2SC', info: 'compact, rayon réduit', dn: [6, 25] },
+    { id: '4SP', label: 'EN 856 4SP', info: '4 spirales, haute pression', dn: [10, 31] },
+    { id: '4SH', label: 'EN 856 4SH', info: '4 spirales, très haute pression', dn: [19, 31] }
+  ],
+  emb: [
+    { id: 'JICF', label: 'JIC femelle', info: '37°, tournant', dn: [6, 31] },
+    { id: 'BSPF', label: 'BSP femelle', info: '60°, tournant', dn: [6, 25] },
+    { id: 'ORFS', label: 'ORFS femelle', info: 'joint torique', dn: [6, 31] },
+    { id: 'DINL', label: 'DIN 24° série L', info: 'écrou tournant', dn: [6, 25] },
+    { id: 'SAE3', label: 'Bride SAE 3000', info: 'J518 code 61', dn: [12, 31], bride: true },
+    { id: 'SAE6', label: 'Bride SAE 6000', info: 'J518 code 62', dn: [12, 31], bride: true, normes: ['4SP', '4SH'] }
+  ],
+  orient: [
+    { id: 'D', label: 'Droit', info: 'tous embouts' },
+    { id: '45', label: 'Coudé 45°', info: 'embouts filetés', filete: true },
+    { id: '90', label: 'Coudé 90°', info: 'embouts filetés', filete: true }
+  ],
+  prot: [
+    { id: '', label: 'Standard', info: 'revêtement du tuyau' },
+    { id: 'GT', label: 'Gaine textile', info: 'anti-abrasion' },
+    { id: 'SP', label: 'Spirale plastique', info: 'anti-abrasion renforcée' },
+    { id: 'GI', label: 'Gaine ignifuge', info: 'jusqu\'à DN25', dn: [6, 25] }
+  ]
+};
+
+const state = { norme: null, dn: null, embA: null, embB: null, orient: 'D', prot: '', len: 1000 };
+const quote = [];
+const $ = id => document.getElementById(id);
+const find = (list, id) => list.find(x => x.id === id);
+const inRange = (v, r) => !r || v == null || (v >= r[0] && v <= r[1]);
+
+/* ===== Règles : chaque fonction renvoie null si disponible, sinon la condition à remplir ===== */
+function ruleDn(dn) {
+  const n = find(DATA.norme, state.norme);
+  if (n && !inRange(dn, n.dn)) return `avec ${n.label} : DN${n.dn[0]} à DN${n.dn[1]}`;
+  return null;
+}
+function ruleNorme(n) {
+  if (state.dn && !inRange(state.dn, n.dn)) return n.dn[1] >= 31 ? `à combiner avec DN${n.dn[0]} et plus` : `de DN${n.dn[0]} à DN${n.dn[1]}`;
+  return null;
+}
+function ruleEmb(e, slot) {
+  if (state.dn && !inRange(state.dn, e.dn)) return e.dn[0] > 6 ? `à partir de DN${e.dn[0]}` : `jusqu'à DN${e.dn[1]}`;
+  if (e.normes && state.norme && !e.normes.includes(state.norme)) return `avec ${e.normes.join(' ou ')}`;
+  if (slot === 'embB' && e.bride && state.orient !== 'D') return 'en version droite';
+  return null;
+}
+function ruleOrient(o) {
+  const b = find(DATA.emb, state.embB);
+  if (o.filete && b && b.bride) return 'avec un embout B fileté';
+  return null;
+}
+function ruleProt(p) {
+  if (p.dn && state.dn && !inRange(state.dn, p.dn)) return `jusqu'à DN${p.dn[1]}`;
+  return null;
+}
+
+/* ===== Nettoyage : retire un choix devenu indisponible et l'explique ===== */
+function clean() {
+  const msgs = [];
+  const drop = (key, label, why, fallback = null) => { msgs.push(`${label} retiré : disponible ${why}.`); state[key] = fallback; };
+  let w;
+  if (state.dn && (w = ruleDn(state.dn))) drop('dn', `DN${state.dn}`, w);
+  ['embA', 'embB'].forEach(k => { const e = find(DATA.emb, state[k]); if (e && (w = ruleEmb(e, k))) drop(k, e.label, w); });
+  const o = find(DATA.orient, state.orient); if (o && (w = ruleOrient(o))) drop('orient', o.label, w, 'D');
+  const p = find(DATA.prot, state.prot); if (p && (w = ruleProt(p))) drop('prot', p.label, w, '');
+  const n = $('notice');
+  n.textContent = msgs.join(' ');
+  n.classList.toggle('show', msgs.length > 0);
+}
+
+/* ===== Rendu ===== */
+function renderOpts(el, items, key, rule) {
+  el.innerHTML = '';
+  items.forEach(it => {
+    const why = rule(it);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt' + (state[key] === it.id ? ' on' : '') + (why ? ' off' : '');
+    b.innerHTML = `<b>${it.label}</b><span>${why || it.info}</span>`;
+    if (why) { b.title = `${it.label} · ${why}`; b.setAttribute('aria-disabled', 'true'); }
+    b.onclick = () => { if (why) { flash(`${it.label} · ${why}`); return; } state[key] = it.id; clean(); render(); };
+    el.appendChild(b);
+  });
+}
+function flash(t) { const n = $('notice'); n.textContent = t; n.classList.add('show'); }
+
+function reference() {
+  if (!(state.norme && state.dn && state.embA && state.embB)) return null;
+  return ['FX', state.norme, 'DN' + state.dn, state.embA, state.embB, state.orient, state.len, state.prot].filter(Boolean).join('-');
+}
+
+function render() {
+  renderOpts($('o-norme'), DATA.norme, 'norme', ruleNorme);
+  renderOpts($('o-dn'), DN.map(d => ({ id: d, label: 'DN' + d, info: d + ' mm' })), 'dn', it => ruleDn(it.id));
+  renderOpts($('o-embA'), DATA.emb, 'embA', e => ruleEmb(e, 'embA'));
+  renderOpts($('o-embB'), DATA.emb, 'embB', e => ruleEmb(e, 'embB'));
+  renderOpts($('o-orient'), DATA.orient, 'orient', ruleOrient);
+  renderOpts($('o-prot'), DATA.prot, 'prot', ruleProt);
+
+  const ref = reference();
+  $('ref').textContent = ref || 'Complétez les étapes 1 à 3 pour obtenir la référence';
+  const lab = (list, id) => (find(list, id) || {}).label || '·';
+  $('kv').innerHTML = `
+    <dt>Norme</dt><dd>${lab(DATA.norme, state.norme)}</dd>
+    <dt>Diamètre</dt><dd>${state.dn ? 'DN' + state.dn : '·'}</dd>
+    <dt>Embout A</dt><dd>${lab(DATA.emb, state.embA)}</dd>
+    <dt>Embout B</dt><dd>${lab(DATA.emb, state.embB)} · ${lab(DATA.orient, state.orient)}</dd>
+    <dt>Longueur</dt><dd>${state.len} mm</dd>
+    <dt>Protection</dt><dd>${lab(DATA.prot, state.prot)}</dd>`;
+  $('add').disabled = !ref;
+  renderQuote();
+}
+
+function renderQuote() {
+  const q = $('quote');
+  if (!quote.length) { q.innerHTML = '<p class="empty">Ajoutez une configuration pour préparer votre demande de devis.</p>'; $('send').style.display = 'none'; return; }
+  q.innerHTML = `<table><thead><tr><th>Référence</th><th>Quantité</th><th>Prix net HT</th><th></th></tr></thead><tbody>${
+    quote.map((l, i) => `<tr><td class="code">${l.ref}</td><td><input type="number" min="1" value="${l.qty}" data-i="${i}" aria-label="Quantité"></td><td>€XXX HT</td><td><button class="rm" data-i="${i}" aria-label="Retirer la ligne">×</button></td></tr>`).join('')
+  }</tbody></table>`;
+  q.querySelectorAll('input').forEach(inp => inp.onchange = () => { quote[inp.dataset.i].qty = Math.max(1, +inp.value || 1); });
+  q.querySelectorAll('.rm').forEach(b => b.onclick = () => { quote.splice(b.dataset.i, 1); renderQuote(); });
+  $('send').style.display = 'block';
+}
+
+/* ===== Actions ===== */
+$('len').oninput = e => { const v = Math.round((+e.target.value || 200) / 50) * 50; state.len = Math.min(10000, Math.max(200, v)); render(); };
+$('add').onclick = () => {
+  const ref = reference(); if (!ref) return;
+  const ex = quote.find(l => l.ref === ref);
+  ex ? ex.qty++ : quote.push({ ref, qty: 1 });
+  $('sent').classList.remove('show');
+  renderQuote();
+};
+$('reset').onclick = () => { Object.assign(state, { norme: null, dn: null, embA: null, embB: null, orient: 'D', prot: '', len: 1000 }); $('len').value = 1000; $('notice').classList.remove('show'); render(); };
+$('send').onclick = () => $('sent').classList.add('show');
+
+render();
+</script>
+</body>
+</html>
