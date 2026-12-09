@@ -59,6 +59,11 @@ th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 .reco{font-size:.75rem;color:var(--accent);font-weight:600}
 .foot-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.85rem}
 .doc{color:var(--accent);background:none;border:0;cursor:pointer;padding:0;font-weight:600}
+.chk{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.dl-bar{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:.88rem}
+.dl-bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.dl-bar .btn{margin-left:auto}
+.btn:disabled{opacity:.5;cursor:default}
 
 /* ===== PLV et nuanciers ===== */
 .plv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
@@ -103,6 +108,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);
   table,tbody,tr,td{display:block;width:100%}
   tr{border-bottom:1px solid var(--line);padding:8px 0}
   td{border:0;padding:3px 0}
+  .dl-bar .btn{margin-left:0;width:100%}
   td[data-l]::before{content:attr(data-l) " · ";color:var(--muted);font-size:.8rem}
 }
 </style>
@@ -174,9 +180,17 @@ footer{max-width:1180px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);
 
     <!-- Données produits -->
     <div class="panel" id="p-data">
-      <p class="muted" style="margin-top:0">Chaque document se télécharge produit par produit, toujours dans sa dernière version.</p>
+      <p class="muted" style="margin-top:0">Chaque document se télécharge à l'unité ou en pack, toujours dans sa dernière version.</p>
       <div class="filters"><div><label for="f-gamme2">Gamme</label><select id="f-gamme2"></select></div></div>
-      <table><thead><tr><th>Produit</th><th>Fiche technique</th><th>FDS</th><th>Fiche environnement</th><th>Visuels HD</th><th>Tuto vidéo</th></tr></thead><tbody id="t-data"></tbody></table>
+      <div class="dl-bar">
+        <strong>Documents à télécharger</strong>
+        <label><input type="checkbox" class="chk" data-type="Fiche technique" checked>Fiche technique</label>
+        <label><input type="checkbox" class="chk" data-type="FDS" checked>FDS</label>
+        <label><input type="checkbox" class="chk" data-type="Fiche environnement">Fiche environnement</label>
+        <label><input type="checkbox" class="chk" data-type="Visuels HD">Visuels HD</label>
+        <button class="btn btn-main btn-sm" id="dl-sel" disabled>Sélectionnez des produits</button>
+      </div>
+      <table><thead><tr><th><input type="checkbox" class="chk" id="sel-all" aria-label="Tout sélectionner"></th><th>Produit</th><th>Fiche technique</th><th>FDS</th><th>Fiche environnement</th><th>Visuels HD</th><th>Tuto vidéo</th></tr></thead><tbody id="t-data"></tbody></table>
       <div class="foot-actions">
         <span class="muted">Catalogue 2027 et grille tarifaire de votre enseigne disponibles en accès connecté</span>
         <span><button class="btn btn-ghost btn-sm" data-exp="flux">Flux produits pour votre site marchand</button></span>
@@ -262,7 +276,7 @@ const MODULES = [
   { id: 'm4', titre: 'Nouveautés de la collection 2027', duree: '10 min' }
 ];
 
-const state = { surface: 3, gamme: 'Toutes', reco: 'all', cart: {}, done: new Set(), track: [{ ref: 'PLV-2026-118', label: 'Nuancier chaux 10 teintes ×2', etat: 'Livrée' }] };
+const state = { surface: 3, gamme: 'Toutes', reco: 'all', cart: {}, done: new Set(), sel: new Set(), track: [{ ref: 'PLV-2026-118', label: 'Nuancier chaux 10 teintes ×2', etat: 'Livrée' }] };
 const $ = id => document.getElementById(id);
 const gammes = ['Toutes', ...new Set(PRODUITS.map(p => p.gamme))];
 
@@ -286,11 +300,36 @@ function renderData() {
   const g = $('f-gamme2').value;
   const doc = (p, t) => `<button class="doc" data-doc="${t} · ${p.nom}">${t === 'Visuels HD' ? 'Galerie HD' : t === 'Tuto vidéo' ? 'Voir →' : 'PDF ↓'}</button>`;
   $('t-data').innerHTML = visibles(g).map(p => `<tr>
+    <td><input type="checkbox" class="chk" data-sel="${p.id}" ${state.sel.has(p.id) ? 'checked' : ''} aria-label="Sélectionner ${p.nom}"></td>
     <td><div class="prod"><span class="swatch" style="background:${p.color}"></span>${p.nom}</div></td>
     <td data-l="Fiche technique">${doc(p, 'Fiche technique')}</td><td data-l="FDS">${doc(p, 'FDS')}</td>
     <td data-l="Fiche environnement">${doc(p, 'Fiche environnement')}</td><td data-l="Visuels HD">${doc(p, 'Visuels HD')}</td>
     <td data-l="Tuto vidéo">${doc(p, 'Tuto vidéo')}</td></tr>`).join('');
   $('t-data').querySelectorAll('[data-doc]').forEach(b => b.onclick = () => show('m-data', `${b.dataset.doc} : document à jour, prêt au téléchargement sur le site réel.`));
+  $('t-data').querySelectorAll('[data-sel]').forEach(c => c.onchange = () => { c.checked ? state.sel.add(c.dataset.sel) : state.sel.delete(c.dataset.sel); majTelechargement(); });
+  majTelechargement();
+}
+
+/* ===== Sélecteur de téléchargements ===== */
+function typesChoisis() {
+  return [...document.querySelectorAll('.dl-bar [data-type]:checked')].map(c => c.dataset.type);
+}
+function produitsChoisis() {
+  return visibles($('f-gamme2').value).filter(p => state.sel.has(p.id));
+}
+function majTelechargement() {
+  const prods = produitsChoisis(), n = prods.length * typesChoisis().length;
+  const tous = visibles($('f-gamme2').value);
+  $('sel-all').checked = tous.length > 0 && tous.every(p => state.sel.has(p.id));
+  $('dl-sel').disabled = n === 0;
+  $('dl-sel').textContent = n ? `Télécharger la sélection (${n} documents)` : 'Sélectionnez des produits';
+}
+function telechargerSelection() {
+  const prods = produitsChoisis(), types = typesChoisis();
+  const slug = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+  const lignes = prods.flatMap(p => types.map(t => [p.id, p.nom, t, `${p.id}_${slug(t)}.${t === 'Visuels HD' ? 'zip' : 'pdf'}`].join(';')));
+  download('pack-documents-2027.csv', '\ufeff' + 'id;produit;document;fichier\n' + lignes.join('\n'), 'text/csv');
+  show('m-data', `Pack prêt : ${lignes.length} documents pour ${prods.length} produits. Sur le site réel, ils arrivent dans une archive ZIP unique.`);
 }
 
 /* ===== Exports (fichiers réellement générés) ===== */
@@ -351,6 +390,9 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
 ['f-gamme', 'f-gamme2'].forEach(id => $(id).innerHTML = gammes.map(g => `<option>${g}</option>`).join(''));
 $('f-gamme').onchange = e => { state.gamme = e.target.value; renderAssort(); };
 $('f-gamme2').onchange = renderData;
+document.querySelectorAll('.dl-bar [data-type]').forEach(c => c.onchange = majTelechargement);
+$('sel-all').onchange = e => { visibles($('f-gamme2').value).forEach(p => e.target.checked ? state.sel.add(p.id) : state.sel.delete(p.id)); renderData(); };
+$('dl-sel').onclick = telechargerSelection;
 $('f-reco').onchange = e => { state.reco = e.target.value; renderAssort(); };
 $('surface').onchange = e => { state.surface = +e.target.value; renderAssort(); };
 document.querySelectorAll('[data-exp]').forEach(b => b.onclick = () => exporter(b.dataset.exp));
