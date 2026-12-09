@@ -57,6 +57,7 @@ th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mu
 .status.maj{background:var(--info-soft);color:var(--info)}
 .status.new{background:var(--accent-soft);color:var(--accent)}
 .reco{font-size:.75rem;color:var(--accent);font-weight:600}
+.remise{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
 .foot-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.85rem}
 .doc{color:var(--accent);background:none;border:0;cursor:pointer;padding:0;font-weight:600}
 .chk{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
@@ -166,7 +167,7 @@ footer{max-width:1180px;margin:0 auto;padding:10px 20px 30px;color:var(--muted);
         <div><label for="f-gamme">Gamme</label><select id="f-gamme"></select></div>
         <div><label for="f-reco">Affichage</label><select id="f-reco"><option value="all">Toute la collection 2027</option><option value="reco">Assortiment recommandé pour mon format</option></select></div>
       </div>
-      <table><thead><tr><th>Produit</th><th>Format</th><th>EAN</th><th>Prix net HT</th><th>Statut</th></tr></thead><tbody id="t-assort"></tbody></table>
+      <table><thead><tr><th>Produit</th><th>Format</th><th>EAN</th><th>Remise</th><th>Prix net HT</th><th>Statut</th></tr></thead><tbody id="t-assort"></tbody></table>
       <div class="foot-actions">
         <span class="muted">Prix nets HT · remise XX% sur tarif enseigne</span>
         <span>
@@ -291,7 +292,7 @@ function renderAssort() {
   const rows = lignes();
   $('t-assort').innerHTML = rows.map(p => `<tr>
     <td><div class="prod"><span class="swatch" style="background:${p.color}"></span><div>${p.nom}${p.min <= state.surface ? '<div class="reco">Recommandé pour votre format</div>' : ''}</div></div></td>
-    <td data-l="Format">${p.format}</td><td data-l="EAN">${p.ean}</td><td data-l="Prix net HT">€XXX HT</td>
+    <td data-l="Format">${p.format}</td><td data-l="EAN">${p.ean}</td><td data-l="Remise"><span class="remise">XX%</span></td><td data-l="Prix net HT">€XXX HT</td>
     <td><span class="status ${STATUTS[p.statut][1]}">${STATUTS[p.statut][0]}</span></td></tr>`).join('');
 }
 
@@ -341,11 +342,11 @@ function download(name, content, type) {
 function exporter(kind) {
   const rows = kind === 'flux' ? visibles($('f-gamme2').value) : lignes();
   if (kind === 'xml') {
-    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<produits>\n' + rows.map(p => `  <produit id="${p.id}"><nom>${p.nom}</nom><gamme>${p.gamme}</gamme><format>${p.format}</format><ean>${p.ean}</ean><prix_net_ht>XXX</prix_net_ht></produit>`).join('\n') + '\n</produits>\n';
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<produits>\n' + rows.map(p => `  <produit id="${p.id}"><nom>${p.nom}</nom><gamme>${p.gamme}</gamme><format>${p.format}</format><ean>${p.ean}</ean><remise>XX%</remise><prix_net_ht>XXX</prix_net_ht></produit>`).join('\n') + '\n</produits>\n';
     download('assortiment-2027.xml', xml, 'application/xml');
     show('m-assort', `Flux XML généré : ${rows.length} produits.`);
   } else {
-    const csv = 'id;nom;gamme;format;ean;prix_net_ht\n' + rows.map(p => [p.id, p.nom, p.gamme, p.format, p.ean, 'XXX'].join(';')).join('\n');
+    const csv = 'id;nom;gamme;format;ean;remise;prix_net_ht\n' + rows.map(p => [p.id, p.nom, p.gamme, p.format, p.ean, 'XX%', 'XXX'].join(';')).join('\n');
     download(kind === 'flux' ? 'flux-produits-2027.csv' : 'assortiment-2027.csv', '\ufeff' + csv, 'text/csv');
     show(kind === 'flux' ? 'm-data' : 'm-assort', `Fichier CSV généré : ${rows.length} produits.`);
   }
