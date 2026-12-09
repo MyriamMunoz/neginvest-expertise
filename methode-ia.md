@@ -1,6 +1,6 @@
 # Méthode IA · comment je produis au quotidien
 
-L'IA n'est pas un outil d'appoint dans mon travail : elle intervient à chaque étape d'un projet. J'utilise principalement Claude, ses skills et son extension navigateur.
+L'IA intervient à chaque étape de mes projets. J'utilise principalement Claude, ses skills et son extension navigateur.
 
 ## 1. Recherche et cadrage
 
@@ -11,9 +11,9 @@ L'IA n'est pas un outil d'appoint dans mon travail : elle intervient à chaque �
 ## 2. Specs et règles métier
 
 - Rédaction des parcours, user stories et critères d'acceptation
-- Formalisation des règles métier sous forme de données : par exemple, la table de compatibilité du [sélecteur de flexibles](realisations/selecteur-flexibles/), où chaque combinaison impossible est expliquée à l'utilisateur
+- Formalisation des règles métier sous forme de données : par exemple, la table de compatibilité du [sélecteur de flexibles](realisations/selecteur-flexibles/), où chaque option affiche la condition qui la rend disponible
 
-## 3. Prototypes fonctionnels, pas seulement des maquettes
+## 3. Prototypes fonctionnels, au-delà des maquettes
 
 - Pages HTML / CSS / JS qui fonctionnent réellement : sélecteurs, configurateurs, espaces pros
 - Version mobile traitée dès le premier jet
