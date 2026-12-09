@@ -20,6 +20,10 @@ Mon rôle : formaliser les besoins métier, cadrer les règles de chaque flux av
 
 Le cœur du projet était de recueillir les besoins spécifiques des distributeurs et de les traduire en fonctionnalités B2B, par exemple l'import de prix.
 
+**Ezfitt en vidéo**
+
+[![Ezfitt en vidéo](https://img.youtube.com/vi/UI8PMQALirw/hqdefault.jpg)](https://www.youtube.com/watch?v=UI8PMQALirw)
+
 ## Ce que j'ai piloté sur les deux marques
 
 - Définition des cibles et structuration du marché
