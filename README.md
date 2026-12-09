@@ -1,6 +1,3 @@
-# Myriam Munoz · Senior Product Manager e-commerce B2B
-
-**Consultante marketing et e-commerce · Marseille · Freelance**
 Proposition pour la mission « Senior Product Manager freelance » de Neginvest (janvier – juin 2027)
 
 ---
