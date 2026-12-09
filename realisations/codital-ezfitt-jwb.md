@@ -1,35 +1,49 @@
 # Codital et Ezfitt · Groupe JWB
 
-*Projets livrés · refonte de sites B2B pour des fabricants vendus par des distributeurs*
+*Projet livré · refonte des deux sites e-commerce B2B du Groupe JWB, en ligne depuis février 2025*
+
+**Les sites :** [codital.com](https://www.codital.com/fr/) · [ezfitt.com](https://www.ezfitt.com/fr/)
 
 ## Le contexte
 
-Au sein du Groupe JWB, j'ai mené la refonte des sites de deux marques, Codital et Ezfitt. Leurs clients sont avant tout des distributeurs professionnels qui référencent et revendent les gammes. Le catalogue est large et technique.
+Le Groupe JWB conçoit et distribue de la robinetterie et des raccords pour les professionnels (30 M€ de chiffre d'affaires). Il vend auprès des distributeurs à travers deux marques, chacune dotée de son site e-commerce B2B :
 
-## Codital : PrestaShop connecté à l'ERP sous AS400
+- **Codital** : raccords et robinetterie depuis 1965, plus de 8 000 références
+- **Ezfitt** : vannes à sphère certifiées NF, plus de 500 références développées par le bureau d'études du groupe
 
-Le site Codital tourne sous PrestaShop. J'ai travaillé avec un développeur sur les connecteurs entre le site et l'ERP du groupe, sous AS400. Les flux couvraient notamment :
+Les deux sites n'avaient pas évolué depuis plus de dix ans. J'ai piloté leur refonte complète au sein du groupe, du cadrage à la mise en ligne, avec l'agence [The Geek Family](https://thegeek.family/projets/jwb) pour la conception et le développement.
+
+## Mon rôle
+
+- Questionnaires auprès des clients distributeurs et cahier des charges de 60 pages
+- Coordination de 5 équipes : agences, graphistes et freelances
+- Structuration des données produit dans les trois langues des sites (FR, EN, ES)
+- Contenus de vente, recette et mise en ligne
+- Suivi de la performance dans Google Analytics
+
+## Un portail de commande pour les distributeurs
+
+- **Espace distributeur** : prix d'achat et remises propres à chaque client, export du catalogue avec ses conditions en Excel
+- **Fiches produit** : tableau des déclinaisons avec prix net, remise, stock et ajout direct au panier
+- **Commande rapide** : par code produit ou import d'un fichier Excel ou CSV, panier transformable en demande de devis
+- **Centre de téléchargement** : fiches techniques, catalogues, étiquettes et visuels produits
+- **Espace ILV** : outils pour mettre en valeur les produits en point de vente
+
+**Le portail distributeur Ezfitt en vidéo :** [voir la vidéo sur YouTube](https://www.youtube.com/watch?v=UI8PMQALirw)
+
+[![Le portail distributeur Ezfitt en vidéo](https://img.youtube.com/vi/UI8PMQALirw/hqdefault.jpg)](https://www.youtube.com/watch?v=UI8PMQALirw)
+
+## PrestaShop multiboutiques connecté à l'ERP sous AS/400
+
+Les deux sites tournent sur une seule installation PrestaShop multiboutiques : chaque marque garde son identité et son catalogue, l'équipe n'administre qu'un back-office.
+
+La connexion à l'ERP du groupe, hébergé sur AS/400, était la partie la plus exigeante du projet. J'ai travaillé avec un développeur sur les flux :
 
 - **les prix** et **les remises** propres à chaque client
 - **les stocks**
 - **les comptes clients**
 
-Mon rôle : formaliser les besoins métier, cadrer les règles de chaque flux avec le développeur, puis valider en recette que ce que voit un client professionnel correspond bien à ses conditions dans l'ERP.
-
-## Ezfitt : les besoins des distributeurs au cœur du site
-
-Le cœur du projet était de recueillir les besoins spécifiques des distributeurs et de les traduire en fonctionnalités B2B, par exemple l'import de prix.
-
-**Ezfitt en vidéo**
-
-[![Ezfitt en vidéo](https://img.youtube.com/vi/UI8PMQALirw/hqdefault.jpg)](https://www.youtube.com/watch?v=UI8PMQALirw)
-
-## Ce que j'ai piloté sur les deux marques
-
-- Définition des cibles et structuration du marché
-- Recueil des besoins distributeurs et spécifications fonctionnelles
-- Pilotage de la refonte, de la conception à la mise en ligne
-- Suivi de la performance après mise en ligne
+Mon rôle : formaliser les règles métier de chaque flux, puis valider en recette que chaque client professionnel retrouve bien sur le site ses conditions de l'ERP.
 
 ## Résultat
 
